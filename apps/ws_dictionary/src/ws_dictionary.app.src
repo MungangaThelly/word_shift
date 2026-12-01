@@ -1,0 +1,10 @@
+{application, ws_dictionary,
+ [{description, "Word Shift dictionary interfaces and test data"},
+  {vsn, "0.1.0"},
+  {modules, [ws_dictionary, ws_dictionary_test, ws_dictionary_import]},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []},
+  {licenses, ["MIT"]},
+  {links, []}
+ ]}.

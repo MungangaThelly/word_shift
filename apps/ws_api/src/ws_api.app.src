@@ -1,0 +1,11 @@
+{application, ws_api,
+ [{description, "Word Shift versioned API contracts"},
+  {vsn, "0.1.0"},
+  {modules, [ws_api, ws_api_sup, ws_api_router, ws_api_request, ws_api_service, ws_api_idempotency]},
+  {registered, []},
+  {applications, [kernel, stdlib, crypto, ws_sessions, ws_games]},
+  {env, []},
+  {mod, {ws_api, []}},
+  {licenses, ["MIT"]},
+  {links, []}
+ ]}.

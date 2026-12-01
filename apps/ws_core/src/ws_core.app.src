@@ -1,0 +1,11 @@
+{application, ws_core,
+ [{description, "Word Shift game engine"},
+  {vsn, "0.1.0"},
+  {modules, [ws_core, ws_core_sup, ws_core_game, ws_core_game_session, ws_core_score]},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []},
+  {mod, {ws_core, []}},
+  {licenses, ["MIT"]},
+  {links, []}
+ ]}.

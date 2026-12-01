@@ -1,0 +1,11 @@
+{application, ws_sessions,
+ [{description, "Word Shift anonymous sessions"},
+  {vsn, "0.1.0"},
+  {modules, [ws_sessions, ws_sessions_sup, ws_sessions_server]},
+  {registered, [ws_sessions_server]},
+  {applications, [kernel, stdlib, crypto, ws_db]},
+  {env, []},
+  {mod, {ws_sessions, []}},
+  {licenses, ["MIT"]},
+  {links, []}
+ ]}.

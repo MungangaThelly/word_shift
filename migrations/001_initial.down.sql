@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS idempotency_requests;
+DROP TABLE IF EXISTS player_progress;
+DROP TABLE IF EXISTS game_moves;
+DROP TABLE IF EXISTS games;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS languages;

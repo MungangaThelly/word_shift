@@ -1,0 +1,11 @@
+{application, ws_games,
+ [{description, "Word Shift in-memory game registry"},
+  {vsn, "0.1.0"},
+  {modules, [ws_games, ws_games_sup, ws_games_server]},
+  {registered, [ws_games_server]},
+  {applications, [kernel, stdlib, ws_db]},
+  {env, []},
+  {mod, {ws_games, []}},
+  {licenses, ["MIT"]},
+  {links, []}
+ ]}.

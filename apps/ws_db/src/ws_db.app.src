@@ -1,0 +1,10 @@
+{application, ws_db,
+ [{description, "Word Shift PostgreSQL adapter"},
+  {vsn, "0.1.0"},
+  {modules, [ws_db, ws_db_pg, ws_db_sessions, ws_db_games]},
+  {registered, []},
+  {applications, [kernel, stdlib, epgsql]},
+  {env, []},
+  {licenses, ["MIT"]},
+  {links, []}
+ ]}.

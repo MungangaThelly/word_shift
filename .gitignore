@@ -1,0 +1,8 @@
+/_build/
+erl_crash.dump
+*.beam
+.env
+.env.*
+!.env.example
+apps/ws_web/node_modules/
+apps/ws_web/.next/

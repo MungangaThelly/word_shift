@@ -1,0 +1,11 @@
+{application, ws_http,
+ [{description, "Word Shift HTTP adapter"},
+  {vsn, "0.1.0"},
+  {modules, [ws_http, ws_http_sup, ws_http_handler]},
+  {registered, [ws_http_sup]},
+  {applications, [kernel, stdlib, cowboy, jsx, ws_api]},
+  {env, [{port, 8080}]},
+  {mod, {ws_http, []}},
+  {licenses, ["MIT"]},
+  {links, []}
+ ]}.
