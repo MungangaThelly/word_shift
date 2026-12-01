@@ -11,8 +11,14 @@ init([]) ->
                {<<"/healthz">>, ws_http_handler, []},
                {<<"/readyz">>, ws_http_handler, []}]}
     ]),
-    Port = application:get_env(ws_http, port, 8080),
+    Port = port(),
     {ok, _} = cowboy:start_clear(ws_http_listener,
                                  [{port, Port}],
                                  #{env => #{dispatch => Dispatch}}),
     {ok, {{one_for_one, 1, 5}, []}}.
+
+port() ->
+    case os:getenv("PORT") of
+        false -> application:get_env(ws_http, port, 8080);
+        Value -> list_to_integer(Value)
+    end.

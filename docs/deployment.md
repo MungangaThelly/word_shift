@@ -124,3 +124,26 @@ docker compose ps
 ```
 
 Le backend Erlang reste à démarrer séparément, avec les variables `WS_DB_*`.
+
+## Déploiement Render
+
+Le fichier [render.yaml](../render.yaml) décrit deux services Docker et une
+base PostgreSQL managée : `word-shift-api`, `word-shift-web` et
+`word-shift-db`. Il peut être utilisé comme Blueprint depuis le tableau de
+bord Render.
+
+Avant la première mise en production :
+
+1. connecter le dépôt GitHub à Render et sélectionner le Blueprint ;
+2. vérifier les noms et la région des ressources ;
+3. créer la base et récupérer ses informations de connexion internes ;
+4. appliquer les migrations `001` puis `002` sur la base Render ;
+5. vérifier `/healthz` et `/readyz` sur l’URL publique de l’API ;
+6. vérifier que `WS_CORS_ORIGIN` correspond exactement à l’URL publique du
+   frontend.
+
+Le Blueprint ne contient aucun secret. Les mots de passe doivent rester dans
+les variables secrètes Render. Les noms `word-shift-api.onrender.com` et
+`word-shift-web.onrender.com` servent de valeurs initiales et doivent être
+remplacés si Render attribue une autre URL ou si un domaine personnalisé est
+utilisé.

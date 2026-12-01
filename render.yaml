@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: word-shift-api
+    runtime: docker
+    dockerfilePath: ./apps/ws_http/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /readyz
+    envVars:
+      - key: WS_DB_MODE
+        value: postgres
+      - key: WS_DB_HOST
+        fromDatabase:
+          name: word-shift-db
+          property: host
+      - key: WS_DB_PORT
+        fromDatabase:
+          name: word-shift-db
+          property: port
+      - key: WS_DB_NAME
+        fromDatabase:
+          name: word-shift-db
+          property: database
+      - key: WS_DB_USER
+        fromDatabase:
+          name: word-shift-db
+          property: user
+      - key: WS_DB_PASSWORD
+        fromDatabase:
+          name: word-shift-db
+          property: password
+      - key: WS_CORS_ORIGIN
+        value: https://word-shift-web.onrender.com
+
+  - type: web
+    name: word-shift-web
+    runtime: docker
+    dockerfilePath: ./apps/ws_web/Dockerfile
+    dockerContext: ./apps/ws_web
+    plan: free
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        value: https://word-shift-api.onrender.com/api/v1
+
+databases:
+  - name: word-shift-db
+    plan: free
+    databaseName: word_shift
+    user: word_shift
