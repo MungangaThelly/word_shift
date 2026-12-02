@@ -4,6 +4,20 @@
 
 -spec connect() -> {ok, pid()} | {error, term()}.
 connect() ->
+    connect(1).
+
+connect(Attempt) when Attempt =< 10 ->
+    case connect_once() of
+        {ok, _Connection} = Result ->
+            Result;
+        {error, _Reason} = Error when Attempt =:= 10 ->
+            Error;
+        {error, _Reason} ->
+            timer:sleep(2000),
+            connect(Attempt + 1)
+    end.
+
+connect_once() ->
     case os:getenv("WS_DB_URL") of
         false -> connect_from_parts();
         Url -> connect_url(Url)
