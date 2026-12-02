@@ -12,7 +12,7 @@ $env:WS_DB_HOST = "localhost"
 $env:WS_DB_PORT = "5432"
 $env:WS_DB_NAME = "word_shift"
 $env:WS_DB_USER = "postgres"
-$env:WS_DB_PASSWORD = "mot-de-passe-local"
+$env:WS_DB_PASSWORD = Read-Host "PostgreSQL password"
 
 cd C:\dev\word_shift
 rebar3 shell --apps ws_http

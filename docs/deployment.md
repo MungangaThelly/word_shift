@@ -13,7 +13,7 @@ $env:PGHOST = "localhost"
 $env:PGPORT = "5432"
 $env:PGDATABASE = "word_shift"
 $env:PGUSER = "postgres"
-$env:PGPASSWORD = "mot-de-passe-local"
+$env:PGPASSWORD = Read-Host "PostgreSQL password"
 ```
 
 Éviter de conserver `PGPASSWORD` dans un profil PowerShell ou dans le dépôt.
@@ -118,7 +118,7 @@ Le fichier [compose.yml](../compose.yml) fournit uniquement PostgreSQL. Avant
 de le démarrer :
 
 ```powershell
-$env:WORD_SHIFT_DB_PASSWORD = "mot-de-passe-local"
+$env:WORD_SHIFT_DB_PASSWORD = Read-Host "PostgreSQL password"
 docker compose up -d postgres
 docker compose ps
 ```
