@@ -13,7 +13,7 @@ init([]) ->
     ]),
     Port = port(),
     {ok, _} = cowboy:start_clear(ws_http_listener,
-                                 [{port, Port}],
+                                 [{ip, {0, 0, 0, 0}}, {port, Port}],
                                  #{env => #{dispatch => Dispatch}}),
     {ok, {{one_for_one, 1, 5}, []}}.
 
