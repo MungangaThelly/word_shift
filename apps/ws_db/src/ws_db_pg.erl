@@ -4,12 +4,37 @@
 
 -spec connect() -> {ok, pid()} | {error, term()}.
 connect() ->
+    case os:getenv("WS_DB_URL") of
+        false -> connect_from_parts();
+        Url -> connect_url(Url)
+    end.
+
+connect_from_parts() ->
     Host = env("WS_DB_HOST", "localhost"),
     User = env("WS_DB_USER", "word_shift"),
     Password = env("WS_DB_PASSWORD", ""),
     Database = env("WS_DB_NAME", "word_shift"),
     Port = list_to_integer(env("WS_DB_PORT", "5432")),
     epgsql:connect(Host, User, Password, [{database, Database}, {port, Port}]).
+
+connect_url(Url) ->
+    Parsed = uri_string:parse(Url),
+    Host = as_list(maps:get(host, Parsed)),
+    Port = maps:get(port, Parsed, 5432),
+    Database = string:trim(as_list(maps:get(path, Parsed)), leading, "/"),
+    {User, Password} = userinfo(maps:get(userinfo, Parsed, "")),
+    epgsql:connect(Host, User, Password, [{database, Database}, {port, Port}]).
+
+userinfo(Value) ->
+    Parts = string:split(uri_string:percent_decode(as_list(Value)), ":", all),
+    case Parts of
+        [User, Password] -> {User, Password};
+        [User | PasswordParts] -> {User, string:join(PasswordParts, ":")};
+        _ -> {"", ""}
+    end.
+
+as_list(Value) when is_binary(Value) -> binary_to_list(Value);
+as_list(Value) -> Value.
 
 -spec close(pid()) -> ok.
 close(Connection) -> epgsql:close(Connection).

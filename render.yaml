@@ -9,26 +9,10 @@ services:
     envVars:
       - key: WS_DB_MODE
         value: postgres
-      - key: WS_DB_HOST
+      - key: WS_DB_URL
         fromDatabase:
           name: word-shift-db
-          property: host
-      - key: WS_DB_PORT
-        fromDatabase:
-          name: word-shift-db
-          property: port
-      - key: WS_DB_NAME
-        fromDatabase:
-          name: word-shift-db
-          property: database
-      - key: WS_DB_USER
-        fromDatabase:
-          name: word-shift-db
-          property: user
-      - key: WS_DB_PASSWORD
-        fromDatabase:
-          name: word-shift-db
-          property: password
+          property: connectionString
       - key: WS_CORS_ORIGIN
         value: https://word-shift-web.onrender.com
 

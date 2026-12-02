@@ -147,3 +147,8 @@ les variables secrètes Render. Les noms `word-shift-api.onrender.com` et
 `word-shift-web.onrender.com` servent de valeurs initiales et doivent être
 remplacés si Render attribue une autre URL ou si un domaine personnalisé est
 utilisé.
+
+Pour Render, `WS_DB_URL` est alimentée par la propriété PostgreSQL interne
+`connectionString`. L’API la décompose elle-même en hôte, port, utilisateur,
+mot de passe et base ; il ne faut donc pas créer manuellement des variables
+`WS_DB_HOST` ou `WS_DB_PORT` dans le Blueprint.
