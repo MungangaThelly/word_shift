@@ -2,6 +2,10 @@ FROM erlang:27
 
 WORKDIR /app
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends rebar3 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY rebar.config rebar.lock ./
 COPY apps ./apps
 
